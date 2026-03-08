@@ -5,7 +5,7 @@ CREATE TABLE `Book` (
     `author` VARCHAR(191) NOT NULL,
     `genre` VARCHAR(191) NOT NULL,
     `publishedYear` INTEGER NOT NULL,
-    `price` DOUBLE NOT NULL,
+    `stock` INTEGER NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     PRIMARY KEY (`id`)

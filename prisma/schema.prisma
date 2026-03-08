@@ -19,6 +19,6 @@ model Book {
   author        String
   genre         String
   publishedYear Int
-  price         Float
+  stock         Int
   createdAt     DateTime @default(now())
 }

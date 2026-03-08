@@ -3,7 +3,13 @@ const prisma = require("../utils/prismaClient");
 // CREATE
 const createBook = async (req, res) => {
   try {
-    const { title, author, genre, publishedYear, price } = req.body;
+    const { title, author, genre, publishedYear, stock } = req.body;
+
+    if(!title | !author || !genre || !publishedYear | !stock)
+      return res.status(400).json({
+        success: false,
+        message: "Please input the required fields!"
+      });
 
     const book = await prisma.book.create({
       data: {
@@ -11,7 +17,7 @@ const createBook = async (req, res) => {
         author,
         genre,
         publishedYear: parseInt(publishedYear),
-        price: parseFloat(price),
+        stock: parseInt(stock),
       },
     });
 
@@ -52,7 +58,7 @@ const getAllBooks = async (req, res) => {
 const updateBook = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, author, genre, publishedYear, price } = req.body;
+    const { title, author, genre, publishedYear, stock } = req.body;
 
     // Check if exists
     const existingBook = await prisma.book.findUnique({
@@ -69,7 +75,7 @@ const updateBook = async (req, res) => {
         author,
         genre,
         publishedYear: publishedYear ? parseInt(publishedYear) : undefined,
-        price: price ? parseFloat(price) : undefined,
+        stock: stock ? parseInt(stock) : undefined,
       },
     });
 

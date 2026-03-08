@@ -11,7 +11,7 @@ async function main() {
       author: i % 2 === 0 ? "JK Rowling" : "Conan Doyle",
       genre: i % 2 === 0 ? 'Fantasy' : 'Mystery',
       publishedYear: 2000 + i,
-      price: 11.99 + i,
+      stock: 101 + i,
     });
   }
 
